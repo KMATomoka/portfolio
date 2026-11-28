@@ -1,24 +1,24 @@
 /* Portfolio — Noa Chalumeau */
 :root {
-  --bg: #fafaf8;
+  --bg: #fbfafd;
   --surface: #ffffff;
   --text: #1c1d21;
   --muted: #5d6069;
-  --line: #e4e4e0;
-  --accent: #2448a8;
-  --accent-soft: #e9eefb;
+  --line: #e7e3ee;
+  --accent: #6d28d9;
+  --accent-soft: #f1eafe;
   --radius: 10px;
   --max: 980px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #131417;
-    --surface: #1b1c20;
+    --bg: #141218;
+    --surface: #1c1a22;
     --text: #ececec;
     --muted: #a3a6ad;
-    --line: #2c2e33;
-    --accent: #8aa8ff;
-    --accent-soft: #1f2740;
+    --line: #2e2a36;
+    --accent: #b794ff;
+    --accent-soft: #2a2142;
   }
 }
 
@@ -152,3 +152,10 @@ details ul { margin: 0; padding-left: 1.2em; }
 .lightbox img { max-width: 94vw; max-height: 94vh; object-fit: contain; cursor: zoom-out; background: #fff; }
 
 footer { padding: 32px 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+
+/* Lien de la page en cours */
+.nav a.active { color: var(--accent); font-weight: 600; }
+
+/* Accueil : raccourcis vers les rubriques */
+.grid.links .card .body { padding: 22px; }
+.grid.links h3 { color: var(--accent); }

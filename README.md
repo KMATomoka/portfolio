@@ -7,13 +7,19 @@ En ligne : https://kmatomoka.github.io/portfolio/
 ## Organisation des fichiers
 
 ```
-index.html              Page d'accueil (à propos, parcours, BTS, projets, stages, expérience, veille, attestations, contact)
-pages/                  Pages de détail
-  projet-1.html … projet-4.html
-  stage-centrale-digitale.html
-  stage-ims-on-line.html
-  veille.html
-css/style.css           Tout le style (thème clair/sombre automatique)
+index.html              Accueil (présentation + accès aux rubriques)
+pages/
+  a-propos.html         Présentation, parcours, BTS SIO
+  projets.html          Liste des projets
+    projet-1.html … projet-4.html
+  stages.html           Liste des stages
+    stage-centrale-digitale.html
+    stage-ims-on-line.html
+  experience.html       Intermarché
+  veille.html           Veille technologique
+  attestations.html
+  contact.html
+css/style.css           Tout le style (violet, thème clair/sombre automatique)
 js/script.js            Menu mobile + agrandissement des captures
 assets/
   img/
