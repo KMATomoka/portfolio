@@ -1,0 +1,154 @@
+/* Portfolio — Noa Chalumeau */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --text: #1c1d21;
+  --muted: #5d6069;
+  --line: #e4e4e0;
+  --accent: #2448a8;
+  --accent-soft: #e9eefb;
+  --radius: 10px;
+  --max: 980px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131417;
+    --surface: #1b1c20;
+    --text: #ececec;
+    --muted: #a3a6ad;
+    --line: #2c2e33;
+    --accent: #8aa8ff;
+    --accent-soft: #1f2740;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.02em; }
+h2 { font-size: 1.6rem; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--muted); }
+
+/* En-tête */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { font-weight: 700; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.nav { display: flex; gap: 22px; }
+.nav a { color: var(--muted); font-size: .95rem; }
+.nav a:hover { color: var(--text); text-decoration: none; }
+.nav-toggle { display: none; background: none; border: 0; font-size: 1.5rem; color: var(--text); cursor: pointer; }
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .nav {
+    display: none; position: absolute; top: 60px; left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px 20px; }
+}
+
+/* Sections */
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--accent); font-weight: 600; margin-bottom: .6em; }
+
+.hero { padding: 72px 0 64px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: center; }
+.hero img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; width: 260px; }
+.hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 52ch; }
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero img { width: 160px; order: -1; }
+}
+
+.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.5em; }
+.btn {
+  display: inline-block; padding: 10px 18px; border-radius: 8px;
+  border: 1px solid var(--accent); font-weight: 600; font-size: .95rem;
+}
+.btn.primary { background: var(--accent); color: var(--bg); }
+.btn:hover { text-decoration: none; opacity: .88; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+@media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+
+/* Frise du parcours */
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 22px 22px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+}
+.timeline .date { font-size: .85rem; color: var(--muted); }
+.timeline strong { display: block; }
+
+/* Cartes */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; color: var(--text); display: flex; flex-direction: column;
+  transition: transform .15s, border-color .15s;
+}
+a.card:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+.card .thumb { aspect-ratio: 16/9; background: #fff; display: grid; place-items: center; border-bottom: 1px solid var(--line); }
+.card .thumb img { width: 100%; height: 100%; object-fit: contain; }
+.card .thumb.cover img { object-fit: cover; }
+.card .body { padding: 16px 18px 18px; }
+.card .body p { color: var(--muted); font-size: .93rem; margin: 0; }
+.card .meta { font-size: .8rem; color: var(--accent); font-weight: 600; margin-bottom: .3em; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 1em; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); font-size: .85rem; padding: 4px 10px; border-radius: 999px; }
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 12px; }
+details summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: .6em; }
+details ul { margin: 0; padding-left: 1.2em; }
+
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.contact-list span { display: inline-block; width: 90px; color: var(--muted); }
+
+/* Pages de détail */
+.page-head { padding: 56px 0 32px; }
+.back { display: inline-block; margin-bottom: 1.2em; font-size: .92rem; }
+.page-head .lead { color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+.block { padding: 32px 0; border-bottom: 1px solid var(--line); }
+.block:last-of-type { border-bottom: 0; }
+.prose { max-width: 70ch; }
+.figure { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; max-width: 720px; max-height: 520px; object-fit: contain; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.gallery img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: top;
+  border: 1px solid var(--line); border-radius: 8px; cursor: zoom-in; background: #fff;
+}
+.comp { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.comp > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.comp h3 { font-size: .98rem; }
+.comp ul { margin: 0; padding-left: 1.1em; color: var(--muted); font-size: .92rem; }
+.comp li { margin-bottom: .3em; }
+.others { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Visionneuse d'images */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .85); }
+.lightbox img { max-width: 94vw; max-height: 94vh; object-fit: contain; cursor: zoom-out; background: #fff; }
+
+footer { padding: 32px 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
