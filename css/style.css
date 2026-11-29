@@ -159,3 +159,60 @@ footer { padding: 32px 0; color: var(--muted); font-size: .88rem; border-top: 1p
 /* Accueil : raccourcis vers les rubriques */
 .grid.links .card .body { padding: 22px; }
 .grid.links h3 { color: var(--accent); }
+
+/* Halo violet derrière l'accueil */
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -40% -10% auto auto; width: 620px; height: 620px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
+  pointer-events: none;
+}
+.hero .wrap { position: relative; }
+.hero img { box-shadow: 0 0 0 6px var(--accent-soft), 0 20px 50px -20px color-mix(in srgb, var(--accent) 60%, transparent); }
+.btn.primary:hover { opacity: 1; filter: brightness(1.1); }
+
+/* Petites étiquettes sur les cartes */
+.tags.small { margin: 10px 0 0; gap: 6px; }
+.tags.small li { font-size: .75rem; padding: 2px 8px; }
+
+/* Compétences techniques */
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px 28px; }
+.skills h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+/* Veille : plan et articles */
+.plan { padding-left: 1.2em; }
+.plan li { margin-bottom: .4em; }
+.theme { margin-top: 36px; }
+.theme h3 { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; }
+.num {
+  flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: var(--bg); font-size: .9rem;
+}
+.articles { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+.article {
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.article .meta { font-size: .78rem; color: var(--accent); font-weight: 600; margin-bottom: .4em; }
+.article h4 { margin: 0 0 .6em; font-size: .98rem; line-height: 1.35; }
+.article h4 a { color: var(--text); }
+.article h4 a:hover { color: var(--accent); }
+.article details { background: none; border: 0; padding: 0; margin: 0; }
+.article summary { font-size: .88rem; color: var(--accent); font-weight: 600; }
+.article details p { font-size: .9rem; color: var(--muted); }
+
+/* Visionneuse : boutons */
+.lightbox { overflow: visible; }
+.lightbox button {
+  position: fixed; background: rgba(0, 0, 0, .55); color: #fff; border: 0; cursor: pointer;
+  width: 46px; height: 46px; border-radius: 50%; font-size: 1.8rem; line-height: 1;
+}
+.lightbox button:hover { background: var(--accent); }
+.lb-prev { left: 16px; top: 50%; }
+.lb-next { right: 16px; top: 50%; }
+.lb-close { right: 16px; top: 16px; }
+.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
+
+/* Apparition au défilement */
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.shown { opacity: 1; transform: none; }
