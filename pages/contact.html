@@ -11,7 +11,7 @@
   <meta property="og:description" content="Portfolio de Noa Chalumeau, étudiant en BTS SIO option SLAM.">
   <meta property="og:image" content="https://kmatomoka.github.io/portfolio/assets/img/profil.jpg">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/style.css?v=4">
 </head>
 <body>
 <header class="site-header">
@@ -35,21 +35,71 @@
   
   <div class="eyebrow">Contact</div>
   <h1>Discutons</h1>
-  <p class="lead">Une question, une proposition de stage ou d’alternance ? Écrivez-moi.</p>
+  <p class="lead">Une question, une proposition d’alternance ou de stage ? Écrivez-moi, je réponds rapidement.</p>
 </div></section>
 <section class="block">
-  <div class="wrap">
-    <ul class="contact-list">
-      <li><span>E-mail</span><a href="mailto:chalumeaunoa@gmail.com">chalumeaunoa@gmail.com</a></li>
-      <li><span>Téléphone</span><a href="tel:+33634218658">06 34 21 86 58</a></li>
-      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/noa-chalumeau-561b5a327/" target="_blank" rel="noopener">Noa Chalumeau</a></li>
-    </ul>
+  <div class="wrap contact">
+    <div>
+      <p class="status"><span class="dot"></span>À la recherche d’une alternance pour une licence professionnelle (Bac+3)</p>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 2.2V17h16V7.2l-8 5.3-8-5.3ZM5.6 7 12 11.2 18.4 7H5.6Z"/></svg>
+          <div>
+            <span class="label">E-mail</span>
+            <a href="mailto:chalumeaunoa@gmail.com">chalumeaunoa<wbr>@gmail.com</a>
+          </div>
+          <button class="copy" type="button" data-copy="chalumeaunoa@gmail.com">Copier</button>
+        </div>
+        <div class="contact-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 6a1.3 1.3 0 0 1 .1 1.7L7.8 9.4a12 12 0 0 0 6.8 6.8l1.7-1.3a1.3 1.3 0 0 1 1.7.1l2.5 2.4a1.3 1.3 0 0 1 0 1.9l-1.3 1.3c-.9.9-2.3 1.2-3.5.7A18.7 18.7 0 0 1 3.7 7.3c-.5-1.2-.2-2.6.7-3.5l1.3-1.3a1.3 1.3 0 0 1 1.9 0Z"/></svg>
+          <div>
+            <span class="label">Téléphone</span>
+            <a href="tel:+33634218658">06 34 21 86 58</a>
+          </div>
+          <button class="copy" type="button" data-copy="06 34 21 86 58">Copier</button>
+        </div>
+        <a class="contact-card" href="https://www.linkedin.com/in/noa-chalumeau-561b5a327/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3A1.5 1.5 0 1 1 4.5 6a1.5 1.5 0 0 1 0-3ZM3 8h3v13H3V8Zm6 0h2.9v1.8h.1c.4-.8 1.4-2 3.3-2 3.5 0 4.2 2.3 4.2 5.3V21h-3v-7.1c0-1.7 0-3.8-2.3-3.8s-2.7 1.8-2.7 3.7V21H9V8Z"/></svg>
+          <div>
+            <span class="label">LinkedIn</span>
+            <span class="value">Noa Chalumeau ↗</span>
+          </div>
+        </a>
+        <a class="contact-card" href="../assets/docs/cv.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V8h4.5L13 3.5ZM8 12v2h8v-2H8Zm0 4v2h5v-2H8Z"/></svg>
+          <div>
+            <span class="label">Curriculum vitæ</span>
+            <span class="value">Télécharger mon CV (PDF)</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contact-form">
+      <h2>Envoyer un message</h2>
+      <div class="row">
+        <label>Nom<input name="nom" autocomplete="name" required></label>
+        <label><span>Entreprise <span class="opt">(facultatif)</span></span><input name="entreprise" autocomplete="organization"></label>
+      </div>
+      <label>Objet
+        <select name="objet">
+          <option>Proposition d’alternance</option>
+          <option>Proposition de stage</option>
+          <option>Question sur un projet</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" rows="6" required></textarea></label>
+      <button class="btn primary" type="submit">Envoyer</button>
+      <p class="muted small">Le bouton ouvre votre messagerie avec le message déjà rempli : il ne reste qu’à l’envoyer.</p>
+    </form>
   </div>
 </section>
 </main>
 <footer>
   <div class="wrap">© <span id="year">2026</span> Noa Chalumeau · BTS SIO option SLAM</div>
 </footer>
-<script src="../js/script.js?v=3"></script>
+<script src="../js/script.js?v=4"></script>
 </body>
 </html>

@@ -57,6 +57,43 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
 }
 
+// Contact : boutons « Copier »
+document.querySelectorAll('.copy').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Méthode de secours pour les navigateurs qui bloquent le presse-papiers
+      const tmp = document.createElement('textarea');
+      tmp.value = text;
+      tmp.style.position = 'fixed';
+      tmp.style.opacity = '0';
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      tmp.remove();
+    }
+    btn.textContent = 'Copié ✓';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copier'; btn.classList.remove('done'); }, 2000);
+  });
+});
+
+// Contact : le formulaire prépare un e-mail dans la messagerie du visiteur
+const form = document.getElementById('contact-form');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const qui = d.get('nom') + (d.get('entreprise') ? ' (' + d.get('entreprise') + ')' : '');
+    const sujet = d.get('objet') + ' — ' + qui;
+    const corps = d.get('message') + '\n\n' + qui;
+    window.location.href = 'mailto:chalumeaunoa@gmail.com?subject=' +
+      encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+  });
+}
+
 // Année du pied de page
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
